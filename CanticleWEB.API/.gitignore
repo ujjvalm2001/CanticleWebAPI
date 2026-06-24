@@ -1,0 +1,35 @@
+# Exclude actual config files (keep .example files)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+!appsettings.*.example
+
+# User secrets
+secrets.json
+.secrets/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+bin/
+obj/
+publish/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Logs
+Logs/
+*.log
+
+# Temporary
+*.tmp
+*.temp

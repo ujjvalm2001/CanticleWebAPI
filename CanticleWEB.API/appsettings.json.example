@@ -1,0 +1,67 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "System": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=YOUR_DATABASE;Trusted_Connection=True;TrustServerCertificate=True;Connect Timeout=30;"
+  },
+  "Email_Credential": {
+    "SenderEmail": "your-email@example.com",
+    "SenderPass": "your-app-password-here"
+  },
+  "AllowedHosts": "*",
+  "Jwt": {
+    "Key": "your-jwt-secret-key-min-32-chars-here",
+    "Issuer": "CanticleAPI",
+    "Audience": "CanticleUsers",
+    "ExpiryMinutes": 60
+  },
+  "Cors": {
+    "AllowedOrigins": [
+      "http://localhost:3000",
+      "http://localhost:3001"
+    ]
+  },
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.EntityFrameworkCore": "Information",
+        "System": "Warning"
+      }
+    },
+    "WriteTo": [
+      {
+        "Name": "Console",
+        "Args": {
+          "outputTemplate": "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz}] [{Level:u3}] [{SourceContext}] {Message:lj}{NewLine}{Exception}"
+        }
+      },
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Logs/log-.txt",
+          "rollingInterval": "Day",
+          "retainedFileCountLimit": 30,
+          "fileSizeLimitBytes": 104857600,
+          "outputTemplate": "[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz}] [{Level:u3}] [{SourceContext}] {Message:lj}{NewLine}{Exception}"
+        }
+      }
+    ]
+  },
+  "RequestLogging": {
+    "Enabled": true,
+    "IncludeQueryString": true,
+    "IncludeRequestBody": false,
+    "IncludeResponseBody": false
+  },
+  "RateLimiting": {
+    "Enabled": true,
+    "RequestsPerMinute": 100
+  }
+}

@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scr", "scr", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CanticleWEB.API", "CanticleWEB.API\CanticleWEB.API.csproj", "{3E4694A8-0607-4313-9B96-10506AAD2A32}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CanticleWEB.Application", "CanticleWEB.Application\CanticleWEB.Application.csproj", "{82F9425B-8E06-48E1-951B-304CB85A7B9A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CanticleWEB.Domain", "CanticleWEB.Domain\CanticleWEB.Domain.csproj", "{B6806ED2-B406-4626-8A74-8A847A9E2076}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CanticleWEB.Infrastructure", "CanticleWEB.Infrastructure\CanticleWEB.Infrastructure.csproj", "{45C0FA98-2D82-45AB-94AF-4C71FA546DC9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3E4694A8-0607-4313-9B96-10506AAD2A32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E4694A8-0607-4313-9B96-10506AAD2A32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E4694A8-0607-4313-9B96-10506AAD2A32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E4694A8-0607-4313-9B96-10506AAD2A32}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82F9425B-8E06-48E1-951B-304CB85A7B9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82F9425B-8E06-48E1-951B-304CB85A7B9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82F9425B-8E06-48E1-951B-304CB85A7B9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82F9425B-8E06-48E1-951B-304CB85A7B9A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6806ED2-B406-4626-8A74-8A847A9E2076}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6806ED2-B406-4626-8A74-8A847A9E2076}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6806ED2-B406-4626-8A74-8A847A9E2076}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6806ED2-B406-4626-8A74-8A847A9E2076}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45C0FA98-2D82-45AB-94AF-4C71FA546DC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45C0FA98-2D82-45AB-94AF-4C71FA546DC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45C0FA98-2D82-45AB-94AF-4C71FA546DC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45C0FA98-2D82-45AB-94AF-4C71FA546DC9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3E4694A8-0607-4313-9B96-10506AAD2A32} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{82F9425B-8E06-48E1-951B-304CB85A7B9A} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{B6806ED2-B406-4626-8A74-8A847A9E2076} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{45C0FA98-2D82-45AB-94AF-4C71FA546DC9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0CB7A6E2-4E54-4653-8542-BFAE260C0923}
+	EndGlobalSection
+EndGlobal

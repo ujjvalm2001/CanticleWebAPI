@@ -1,0 +1,39 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection1": "Server=YOUR_LOCAL_SERVER;Database=YOUR_DATABASE;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "Email_Credential": {
+    "SenderEmail": "your-dev-email@example.com",
+    "SenderPass": "your-dev-app-password"
+  },
+  "AllowedHosts": "*",
+  "Jwt": {
+    "Key": "your-dev-jwt-secret-key-min-32-chars-here",
+    "Issuer": "CanticleAPI",
+    "Audience": "CanticleUsers",
+    "ExpiryMinutes": 60
+  },
+  "Cors": {
+    "AllowedOrigins": [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "http://localhost:4200"
+    ]
+  },
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Debug",
+      "Override": {
+        "Microsoft": "Information",
+        "Microsoft.AspNetCore": "Warning",
+        "System": "Information"
+      }
+    }
+  }
+}

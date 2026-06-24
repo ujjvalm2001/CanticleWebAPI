@@ -1,0 +1,37 @@
+﻿namespace CanticleWEB.Application.DTOs.FieldOfficer;
+
+public class FoLoginCheckDto
+{
+    public int ID { get; set; }
+    public int FoCode { get; set; }
+    public int CompId { get; set; }
+    public bool IsFoLogin { get; set; }
+    public string? Message { get; set; }
+}
+
+
+public class FoDashboardDataDto
+{
+    public int TotalItem { get; set; }
+    public decimal TotalStockValue { get; set; }
+    public int LowStockCount { get; set; }
+
+    public List<LowStockItemDto> Items { get; set; } = new();
+}
+
+public class LowStockItemDto
+{
+    public int BranchCode { get; set; }
+    public string BranchName { get; set; }
+    public int FoCode { get; set; }
+    public string FoName { get; set; }
+
+    public string PartCode { get; set; }
+    public int ItemCode { get; set; }
+    public int SizeCode { get; set; }
+    public int ColorCode { get; set; }
+    public int MakeCode { get; set; }
+    public int MUCode { get; set; }
+    public decimal Qty { get; set; }
+}
+

@@ -1,0 +1,48 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet packages
+*.nupkg
+packages/
+
+# Logs
+Logs/
+*.log
+
+# User secrets and environment configs
+secrets.json
+# Exclude appsettings with credentials (but allow .example files)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+.env
+*.env
+
+# OS generated files
+*.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Misc
+.vspscc
+*.ide
