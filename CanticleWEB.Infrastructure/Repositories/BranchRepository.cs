@@ -44,13 +44,13 @@ namespace CanticleWEB.Infrastructure.Repositories
             }
             catch (Exception ex)
             {
-                throw new Exception($"Error fetching User Branch ", ex);
+                throw new Exception($"Error fetching User Branch ", ex); 
             }
         }
 
 
         public async Task<List<BranchStockDto>> GetBranchStockAsync(int compId, BranchStockRequest request)
-        {
+        { 
             using var connection = _context.CreateConnection();
             var parameters = new DynamicParameters();
             parameters.Add("@CompId", compId);
