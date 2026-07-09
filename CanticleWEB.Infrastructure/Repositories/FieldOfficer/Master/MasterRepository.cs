@@ -27,6 +27,18 @@ namespace CanticleWEB.Infrastructure.Repositories.FieldOfficer.Master
             return items.ToList();
         }
 
+
+        public async Task<List<UnitDto>> GetUnitsAsync(int compId)
+        {
+            using var conn = _context.CreateConnection();
+            var parameters = new DynamicParameters();
+            parameters.Add("@CompID", compId);
+
+            var items = await conn.QueryAsync<UnitDto>("SelectItemForItemRateSP", parameters, commandType: System.Data.CommandType.StoredProcedure);
+            return items.ToList();
+        }
+
+
         public async Task<List<SizeDto>> GetSizesAsync(int compId, int itemCode)
         {
             using var conn = _context.CreateConnection();

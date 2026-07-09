@@ -67,6 +67,117 @@ public class AuthService : IAuthService
         }
     }
 
+    public async Task<bool> CreateUserAsync(UserCreateDto dto)
+    {
+        try
+        {
+            var user = await _userRepository.InsertUserAsync(dto);
+           // _logger.LogInformation($"User logged in successfully: {dto.UserId}");
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+    public async Task<bool> UpdateUserAsync(UserUpdateDto dto)
+    {
+        try
+        {
+            var user = await _userRepository.UpdateUserAsync(dto);
+            // _logger.LogInformation($"User logged in successfully: {dto.UserId}");
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+    public async Task<bool> CreateUnitAsync(UnitMaster dto)
+    {
+        try
+        {
+            var user = await _userRepository.InsertUnitAsync(dto);
+            
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+
+    public async Task<bool> UpdateUnitAsync(UnitMaster dto)
+    {
+        try
+        {
+            var user = await _userRepository.ModifyUnitAsync(dto);
+
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+
+    public async Task<bool> CreateEmpAsync(EMPMasterDto dto)
+    {
+        try
+        {
+            var user = await _userRepository.InsertEmpAsync(dto);
+
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+    public async Task<bool> UpdateEmpAsync(EmpUpdateDto dto)
+    {
+        try
+        {
+            var user = await _userRepository.ModifyEmpAsync(dto);
+
+
+            var expiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error during login: {ex.Message}");
+            throw;
+        }
+    }
+
+
     public string GenerateJwtToken(User user)
     {
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
@@ -113,4 +224,5 @@ public class AuthService : IAuthService
         return true;
     }
 
+    
 }

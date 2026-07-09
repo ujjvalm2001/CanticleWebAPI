@@ -10,6 +10,14 @@ namespace CanticleWEB.Domain.Models.FieldOfficer.Master
         public int SacId { get; set; }
     }
 
+    public class Unit
+    {
+        public int UnitCode { get; set; }
+        public string? UnitName { get; set; }
+        public int BranchCode { get; set; }
+        public int CompanyId { get; set; }
+    }
+
     public class Size
     {
         public int SizeCode { get; set; }

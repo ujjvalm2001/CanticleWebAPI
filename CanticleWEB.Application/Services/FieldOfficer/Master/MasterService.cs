@@ -29,6 +29,20 @@ namespace CanticleWEB.Application.Services.FieldOfficer.Master
             }).ToList();
         }
 
+        public async Task<List<Unit>> GetUnitsAsync(int compId)
+        {
+            var items = await _repository.GetUnitsAsync(compId);
+            return items.Select(i => new Unit
+            {
+                UnitCode = i.UnitCode,
+                UnitName = i.UnitName,
+                BranchCode = i.BranchCode,
+                CompanyId = i.CompanyId
+            }).ToList();
+        }
+
+
+
         public async Task<List<Size>> GetSizesAsync(int compId, SizeRequest request)
         {
             var sizes = await _repository.GetSizesAsync(compId, request.ItemCode);

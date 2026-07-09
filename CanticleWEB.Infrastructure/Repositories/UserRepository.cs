@@ -1,4 +1,5 @@
 ﻿using CanticleWEB.Application.Common;
+using CanticleWEB.Application.DTOs;
 using CanticleWEB.Application.Interfaces;
 using CanticleWEB.Domain.Models;
 using CanticleWEB.Infrastructure.Data;
@@ -23,7 +24,7 @@ namespace CanticleWEB.Infrastructure.Repositories
 
         public async Task<IEnumerable<string>> GetUsersAsync()
         {
-            var sql = "SELECT Name FROM Users";
+            var sql = "SELECT Name FROM UserAccounts";
             using var connection = _context.CreateConnection();
             return await connection.QueryAsync<string>(sql);
         }
@@ -37,10 +38,10 @@ namespace CanticleWEB.Infrastructure.Repositories
                 string encPass =Util.EncryptPword(password);
                 var parameters = new DynamicParameters();
                 parameters.Add("@UserID", userId);
-                parameters.Add("@Password", encPass);
-                parameters.Add("@OUTRES", dbType: DbType.String, size: 50, direction: ParameterDirection.Output);
+                parameters.Add("@UserPassword", encPass);
+                //parameters.Add("@OUTRES", dbType: DbType.String, size: 50, direction: ParameterDirection.Output);
                 var user = await connection.QueryFirstOrDefaultAsync<User>(
-                    "VerifyByUserNamePassword",
+                    "VerifyUserPassword",
                     parameters,
                     commandType: System.Data.CommandType.StoredProcedure);
 
@@ -48,7 +49,7 @@ namespace CanticleWEB.Infrastructure.Repositories
                 {
                     return null;
                 }
-                //await UpdateLastLoginAsync(user.Id);
+               
 
                 return user;
             }
@@ -57,6 +58,67 @@ namespace CanticleWEB.Infrastructure.Repositories
                 throw new Exception($"Error validating user: {ex.Message}", ex);
             }
         }
+
+        public async Task<User> InsertUserAsync(UserCreateDto dto)
+        {
+            using var connection = _context.CreateConnection();
+
+            var parameters = new DynamicParameters();
+
+            //parameters.Add("@ID", dto.ID);
+            parameters.Add("@UserName", dto.UserName);
+            parameters.Add("@UserID", dto.UserID);
+            parameters.Add("@UserPassword", dto.UserPassword);
+            parameters.Add("@IsActive", dto.IsActive);
+            parameters.Add("@EmpCode", dto.EmpCode);
+            parameters.Add("@CompID", dto.CompID);
+            parameters.Add("@CompGroupID", dto.CompGroupID);
+            parameters.Add("@RoleName", dto.RoleName);
+            parameters.Add("@FaceRecognitionId", dto.FaceRecognitionId);
+            parameters.Add("@ModifiedByUserID", dto.ModifiedByUserID);
+            parameters.Add("@CreatedDate", dto.CreatedDate);
+            parameters.Add("@ModifiedDate", dto.ModifiedDate);
+            parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+           
+    
+            var user = await connection.ExecuteScalarAsync<User>(
+                "InsertUserDetail", 
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
+
+        public async Task<string> UpdateUserAsync(UserUpdateDto dto)
+        {
+            using var connection = _context.CreateConnection();
+
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@UserAccountsID", dto.UserAccountsID);
+            parameters.Add("@UserName", dto.UserName);
+            parameters.Add("@RoleName", dto.RoleName);
+            parameters.Add("@UserID", dto.UserID);
+            parameters.Add("@UserPassword", dto.UserPassword);
+            parameters.Add("@IsActive", dto.IsActive);
+            parameters.Add("@EmpCode", dto.EmpCode);
+            parameters.Add("@CompID", dto.CompID);
+            parameters.Add("@CompGroupID", dto.CompGroupID);
+            parameters.Add("@FaceRecognitionId", dto.FaceRecognitionId);
+            parameters.Add("@ModifiedByUserID", dto.ModifiedByUserID);
+            parameters.Add("@CreatedDate", dto.CreatedDate);
+            parameters.Add("@ModifiedDate", dto.ModifiedDate);
+            parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+
+
+            var user = await connection.ExecuteScalarAsync<string>(
+                "UpdateUserDetail",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
+
 
         private async Task UpdateLastLoginAsync(int userId)
         {
@@ -155,10 +217,120 @@ namespace CanticleWEB.Infrastructure.Repositories
             }
         }
 
+        public async Task<string> InsertUnitAsync(UnitMaster dto)
+        {
+            using var connection = _context.CreateConnection();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@Action", "INSERT");
+            parameters.Add("@Unitcode", 0);
+            parameters.Add("@UnitName", dto.UnitName);
+            parameters.Add("@BranchCode", dto.BranchCode);
+            parameters.Add("@UnitAddress", dto.UnitAddress);
+            parameters.Add("@Latitude", dto.Latitude);
+            parameters.Add("@Longitude", dto.Longitude);
+            parameters.Add("@CompId", dto.CompId);
+            parameters.Add("@ShiftDetails", dto.ShiftDetails);
+            parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+            //parameters.Add("@CreatedDate", dto.CreatedDate);
+            parameters.Add("@Status", dto.Status);
+
+            var user = await connection.ExecuteScalarAsync<string>(
+                "sp_UnitDetails",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
+
+
+        public async Task<string> ModifyUnitAsync(UnitMaster dto)
+        {
+            using var connection = _context.CreateConnection();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@Action", "UPDATE");
+            parameters.Add("@Unitcode", dto.Unitcode);
+            parameters.Add("@UnitName", dto.UnitName);
+            parameters.Add("@BranchCode", dto.BranchCode);
+            parameters.Add("@UnitAddress", dto.UnitAddress);
+            parameters.Add("@Latitude", dto.Latitude);
+            parameters.Add("@Longitude", dto.Longitude);
+            parameters.Add("@CompId", dto.CompId);
+            parameters.Add("@ShiftDetails", dto.ShiftDetails);
+            parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+           //parameters.Add("@ModifiedDate", dto.ModifiedDate);
+            parameters.Add("@Status", dto.Status);
+
+
+            var user = await connection.ExecuteScalarAsync<string>(
+                "sp_UnitDetails",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
 
 
 
+        public async Task<string> InsertEmpAsync(EMPMasterDto dto)
+        {
+            using var connection = _context.CreateConnection();
 
+            var parameters = new DynamicParameters();
+            //var parameters = new DynamicParameters();
+            //parameters.Add("@EmpName", dto.EmpName);
+            //parameters.Add("@FatherName", dto.FatherName);
+            //parameters.Add("@MotherName", dto.MotherName);
+            //parameters.Add("@Dob", dto.Dob);
+            //parameters.Add("@Gender", dto.Gender);
+            //parameters.Add("@MaritalStatus", dto.MaritalStatus);
+            //parameters.Add("@Doj", dto.Doj);
+            //parameters.Add("@AadharNo", dto.AadharNo);
+            //parameters.Add("@EmpCategory", dto.EmpCategory);
+            //parameters.Add("@Designation", dto.Designation);
+            //parameters.Add("@UnitCode", dto.UnitCode);
+            //parameters.Add("@CompId", dto.CompId);
+            //parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+
+
+            var user = await connection.ExecuteScalarAsync<string>(
+                "InsertUserDetail",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
+
+        public async Task<string> ModifyEmpAsync(EmpUpdateDto dto)
+        {
+            using var connection = _context.CreateConnection();
+
+            var parameters = new DynamicParameters();
+
+            //parameters.Add("@ID", dto.ID);
+            //parameters.Add("@UserName", dto.UserName);
+            //parameters.Add("@UserID", dto.UserID);
+            //parameters.Add("@UserPassword", dto.UserPassword);
+            //parameters.Add("@IsActive", dto.IsActive);
+            //parameters.Add("@EmpCode", dto.EmpCode);
+            //parameters.Add("@CompID", dto.CompID);
+            //parameters.Add("@CompGroupID", dto.CompGroupID);
+            //parameters.Add("@RoleName", dto.RoleName);
+            //parameters.Add("@FaceRecognitionId", dto.FaceRecognitionId);
+            //parameters.Add("@ModifiedByUserID", dto.ModifiedByUserID);
+            //parameters.Add("@CreatedDate", dto.CreatedDate);
+            //parameters.Add("@ModifiedDate", dto.ModifiedDate);
+            //parameters.Add("@CreatedByUserID", dto.CreatedByUserID);
+
+
+            var user = await connection.ExecuteScalarAsync<string>(
+                "InsertUserDetail",
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            return user;
+        }
     }
 
 }

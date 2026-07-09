@@ -45,6 +45,29 @@ namespace CanticleWEB.API.Controllers.FieldOfficer
             }
         }
 
+
+        [HttpGet("Unit")]
+        public async Task<ActionResult<ApiResponse<List<Item>>>> GetUnitsForUnitRate()
+        {
+            try
+            {
+                int compId = Convert.ToInt32(User.FindFirstValue("compId"));
+                var items = await _masterService.GetUnitsAsync(compId);
+
+                return Ok(ApiResponse<List<Unit>>.SuccessResponse(items, "Items list fetched successfully"));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                _logger.LogWarning(ex, "Unauthorized access");
+                return Unauthorized(ApiResponse<List<Item>>.ErrorResponse("Unauthorized access", "UNAUTHORIZED"));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error fetching items");
+                return StatusCode(500, ApiResponse<List<Item>>.ErrorResponse($"Error: {ex.Message}"));
+            }
+        }
+
         [HttpGet("sizes")]
         public async Task<ActionResult<ApiResponse<List<Size>>>> GetSizeForItemRate([FromQuery] SizeRequest request)
         {
